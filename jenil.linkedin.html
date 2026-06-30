@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenil Gadhiya - LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A; --ink2: #1E2535; --blue: #1A4FD6; --blue-mid: #2563EB; --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF; --blue-pale2: #DBEAFE; --slate: #64748B; --slate-light: #94A3B8;
+  --rule: #E2E8F0; --bg: #F8FAFD; --white: #FFFFFF; --red-bg: #FEF2F2; --red: #991B1B; --red-mid: #DC2626;
+  --green-bg: #F0FDF4; --green: #166534; --green-mid: #16A34A; --amber-bg: #FFFBEB; --amber: #92400E; --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif; --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+.cover { background: var(--ink); color: white; padding: 72px 64px 56px; position: relative; overflow: hidden; min-height: 320px; }
+.cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%), radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%); pointer-events: none; }
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 600px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+.section { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.section-intro { font-size: 14px; color: var(--slate); max-width: 640px; margin-bottom: 4px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 120px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 40px; text-align: right; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+.col-head { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+.mini-list { list-style: none; }
+.mini-list li { font-size: 12.5px; line-height: 1.5; color: var(--ink2); padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.mini-list li:last-child { border-bottom: none; }
+.root-cause { background: var(--ink); color: white; border-radius: 8px; padding: 18px 24px; font-size: 15px; font-weight: 500; margin-top: 8px; line-height: 1.5; }
+.post-carousel { position: relative; }
+.post-slide { display: none; }
+.post-slide.active { display: block; }
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-day-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale2); border-radius: 100px; padding: 4px 12px; margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.85; color: var(--ink2); white-space: pre-wrap; }
+.post-footer { padding: 12px 20px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; background: var(--bg); }
+.copy-btn { font-size: 11.5px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 6px 14px; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+.copy-btn:hover { background: var(--blue-pale2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.post-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.post-nav-btn { font-size: 12px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 18px; cursor: pointer; transition: background 0.15s; }
+.post-nav-btn:hover { background: var(--blue-pale); }
+.post-nav-btn:disabled { color: var(--slate-light); border-color: var(--rule); cursor: not-allowed; background: white; }
+.post-dots { display: flex; gap: 6px; align-items: center; }
+.post-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background 0.2s; }
+.post-dot.active { background: var(--blue-mid); }
+.company-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.company-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.company-role-tag { background: var(--blue-pale2); color: var(--blue); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); }
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 17px; height: 17px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+ul.play-list { padding-left: 20px; margin: 10px 0; }
+ul.play-list li { font-size: 13px; line-height: 1.65; margin-bottom: 6px; color: var(--ink2); }
+.tools-line { font-size: 12px; color: var(--slate); font-style: italic; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.headline-after { background: var(--green-bg); border: 1px solid #BBF7D0; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--green); margin-bottom: 6px; font-weight: 600; }
+.note-line { font-size: 12.5px; color: var(--slate); margin: 4px 0 18px; }
+.lang-prof { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-kicker">LinkedIn Rebuild Playbook</div>
+    <div class="cover-name">Jenil Gadhiya</div>
+    <div class="cover-positioning">A Sydney service desk engineer who backs Level 2 support with real server and network depth, built hands on in a home lab running Windows Server 2016 to 2025, Hyper-V and VMware.</div>
+    <div class="cover-chips">
+      <span class="chip primary">Desktop Support Engineer</span>
+      <span class="chip">IT Support Engineer</span>
+      <span class="chip">Service Desk Engineer</span>
+      <span class="chip">Sydney, NSW</span>
+      <span class="chip">Full Working Rights</span>
+    </div>
+    <div class="cover-meta">Prepared June 2026 &nbsp;&middot;&nbsp; Confidential &nbsp;&middot;&nbsp; Ark Abroad</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 01 -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <div class="section-title">Where You Are Right Now</div>
+  <div class="rule"></div>
+  <div class="three-col">
+    <div>
+      <div class="col-head">The Score</div>
+      <div class="score-row"><div class="score-label">Headline</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:60%"></div></div><div class="score-val">6/10</div></div>
+      <div class="score-row"><div class="score-label">About section</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:10%"></div></div><div class="score-val">1/10</div></div>
+      <div class="score-row"><div class="score-label">Experience detail</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:30%"></div></div><div class="score-val">3/10</div></div>
+      <div class="score-row"><div class="score-label">Skills and keywords</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><div class="score-val">4/10</div></div>
+      <div class="score-row"><div class="score-label">Content and activity</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:20%"></div></div><div class="score-val">2/10</div></div>
+    </div>
+    <div>
+      <div class="col-head">What Is Costing You Interviews</div>
+      <ul class="mini-list">
+        <li>No About section, the profile stops at the headline</li>
+        <li>Experience shows a title and dates, no detail</li>
+        <li>Top Skills are Team Leadership and ADDS, not search terms</li>
+        <li>Master of IT and the L&amp;T internship are missing</li>
+        <li>Your home lab and server depth appear nowhere</li>
+        <li>LinkedIn dates do not match your resume</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-head">What Is Working</div>
+      <ul class="mini-list">
+        <li>Clear Sydney target with full working rights</li>
+        <li>Real hands on Active Directory, M365, ServiceNow work</li>
+        <li>Strong server and cloud skills from study and lab</li>
+        <li>Professional level English, Hindi, and Gujarati</li>
+      </ul>
+    </div>
+  </div>
+  <div class="root-cause">Recruiters see a job title, then nothing that proves you can do the work.</div>
+</div>
+
+<!-- SECTION 02 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <div class="section-title">Profile Foundations</div>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div class="card card-accent">
+      <div class="card-label">Photo</div>
+      <div class="card-title">Plain wall, business casual, natural light</div>
+      <ul class="play-list">
+        <li>Face fills the frame, shoulders up, looking at the camera.</li>
+        <li>Plain light background, a collared shirt or simple top.</li>
+        <li>Shot near a window in daylight, 800x800px, no filter.</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Banner</div>
+      <div class="card-title">Build it in Canva, 1584x396px</div>
+      <div class="copy-block">Desktop Support &amp; Service Desk Engineer
+Active Directory &middot; Microsoft 365 &middot; Windows Server
+Sydney &middot; Full Working Rights</div>
+      <div class="note-line">Dark navy background, white text, left aligned. Nothing else.</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Profile URL</div>
+      <div class="card-title">Yours is already clean</div>
+      <div class="note-line">Current: linkedin.com/in/jenilgadhiya</div>
+      <ul class="play-list">
+        <li>Keep it. It is short and readable, no numbers to strip out.</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Open To Work</div>
+      <div class="card-title">Recruiters only, not the green banner</div>
+      <ul class="play-list">
+        <li>Titles: Desktop Support Engineer, IT Support Engineer, Service Desk Engineer, IT Support Officer, Help Desk Technician, Desktop Support Technician.</li>
+        <li>Location: Sydney. On-site and Hybrid. Start date: immediately available.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <div class="section-title">Headline</div>
+  <div class="rule"></div>
+  <div class="copy-label">Primary, paste this</div>
+  <div class="copy-block">Desktop Support Engineer | Level 2 IT Support &amp; Service Desk | Active Directory &middot; Microsoft 365 &middot; Windows Server | Master of IT, Kaplan | Sydney | Full Working Rights</div>
+  <div class="note-line">Job title first so you show up in recruiter searches, then the three tools they filter for, then the credential and your work rights.</div>
+  <div class="copy-label">Alternate, if you want to lead with depth</div>
+  <div class="copy-block">Service Desk &amp; Desktop Support Engineer | Comfortable past the help desk: AD, DNS, DHCP, Windows Server 2016 to 2025, Hyper-V, VMware | Microsoft 365 | Sydney</div>
+  <div class="note-line">This one leads with what separates you from other Level 1 applicants instead of the job title.</div>
+</div>
+
+<!-- SECTION 04 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <div class="section-title">About Section</div>
+  <div class="rule"></div>
+  <div class="copy-label">Paste into LinkedIn, About</div>
+  <div class="copy-block">When something stopped working in the office, I was usually the person people walked over to. Can't connect to the server. Can't open the shared folder. Laptop won't pick up the network. Those were my tickets, and I got fast at clearing them.
+
+I handle Level 2 desktop and end user support at LV Infotech in Sydney while finishing my Master of IT at Kaplan. Day to day that is Active Directory, Microsoft 365, group policies, device setup, and ServiceNow tickets.
+
+The part most support people skip is what sits under the ticket. So I built my own lab. Windows Server 2016 through 2025, Hyper-V, VMware, DNS, DHCP, backup and restore, configured, broken, and rebuilt by hand. When a problem points back to the server or the network, I am not guessing.
+
+What I bring:
+
+Hands on Level 2 support across Windows 10 and 11, Microsoft 365, and Active Directory.
+
+Real server and network depth from study and self built lab work, not just certificates.
+
+A habit of documenting fixes so the next person does not solve the same thing twice.
+
+Looking for desktop support, service desk, or IT support engineer roles in Sydney. Full working rights.
+jenilgadhiya19@gmail.com
++61 414 501 189</div>
+  <div class="callout blue">Why this works: it opens with a real moment from your day, not a job title. It shows the lab depth that makes you different, then closes with exactly what you want and how to reach you.</div>
+</div>
+
+<!-- SECTION 05 -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <div class="section-title">Experience</div>
+  <div class="rule"></div>
+  <div class="card card-accent">
+    <div class="card-title">Support Engineer, Level 2 Desktop Support</div>
+    <div class="card-sub">LV Infotech &middot; Sydney, NSW &middot; Aug 2024 to Present</div>
+    <div class="note-line">LV Infotech is a Sydney IT services provider where I handle Level 2 desktop and end user support alongside my Master of IT.</div>
+    <ul class="play-list">
+      <li>Resolve Level 2 desktop, laptop, and peripheral issues across Windows 10 and 11 and Microsoft 365.</li>
+      <li>Administer Active Directory: user accounts, group policies, and device configuration for the corporate environment.</li>
+      <li>Manage and document tickets in ServiceNow, building knowledge base articles for recurring fixes.</li>
+      <li>Work with IT teams and vendors to clear network and connectivity issues across LAN and WAN.</li>
+    </ul>
+    <div class="tools-line">Tools: Windows 10/11, Microsoft 365, Active Directory, SCCM, ServiceNow</div>
+  </div>
+  <div class="card card-accent">
+    <div class="card-title">Cloud Support Engineer, Intern</div>
+    <div class="card-sub">L &amp; T Pvt Ltd &middot; Jan 2023 to Apr 2023</div>
+    <div class="note-line">A short cloud support internship focused on Microsoft OneDrive deployment and server backup.</div>
+    <ul class="play-list">
+      <li>Set up Microsoft OneDrive for client systems and monitored performance, downtime, and errors.</li>
+      <li>Implemented backup and restore processes on the server.</li>
+    </ul>
+    <div class="tools-line">Tools: Microsoft OneDrive, Microsoft 365, backup and restore</div>
+  </div>
+  <div class="callout amber">Cross-check: your LinkedIn currently lists this role as Aug 2023 to April 2026. Your resume says Aug 2024 to Present. Fix the LinkedIn dates to match your resume, since that is the version recruiters will check against.</div>
+</div>
+
+<!-- SECTION 06 -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <div class="section-title">Education and Certifications</div>
+  <div class="rule"></div>
+  <div class="card">
+    <div class="card-label">Education</div>
+    <div class="card-title">Master of Information Technology</div>
+    <div class="card-sub">Kaplan Business School &middot; Sydney &middot; 2024 to 2025</div>
+    <div class="note-line">Covered IT systems, networking, and cloud. This is your strongest Australian credential and connects straight to support and infrastructure roles.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Advance Diploma, Cloud Computing Standards</div>
+    <div class="card-sub">2022 to 2023</div>
+    <div class="note-line">Cloud fundamentals across AWS and Azure that sit behind your support work.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Advance Diploma, Cyber Security Standards</div>
+    <div class="card-sub">2019 to 2022</div>
+    <div class="note-line">Security foundations that support safe end user and account administration.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Veer Narmad South Gujarat University</div>
+    <div class="card-sub">Surat, India</div>
+    <div class="note-line">Your earlier studies in India. This shows on your current profile but not your resume, so add the exact qualification and years when you update the entry.</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Certifications</div>
+    <ul class="play-list">
+      <li>AWS Cloud Quest: Cloud Practitioner</li>
+      <li>AWS Educate, Compute and Databases</li>
+      <li>EC-Council Code-Red, Practical Introduction to Cloud Computing</li>
+      <li>Deloitte Australia, Cyber Job Simulation</li>
+    </ul>
+    <div class="note-line">List these as they appear on your resume. Your current LinkedIn shows a slightly different set, so pick one accurate list and make both match.</div>
+  </div>
+</div>
+
+<!-- SECTION 07 -->
+<div class="section">
+  <div class="section-num">Section 07</div>
+  <div class="section-title">Skills</div>
+  <div class="rule"></div>
+  <div class="skill-group-label">Pin these five, in this order</div>
+  <div class="skill-pills">
+    <span class="skill-pill top">Active Directory</span>
+    <span class="skill-pill top">Microsoft 365</span>
+    <span class="skill-pill top">Desktop Support</span>
+    <span class="skill-pill top">Windows Server</span>
+    <span class="skill-pill top">ServiceNow</span>
+  </div>
+  <div class="skill-group-label">Technical</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Windows 10/11</span>
+    <span class="skill-pill regular">DNS</span>
+    <span class="skill-pill regular">DHCP</span>
+    <span class="skill-pill regular">Group Policy</span>
+    <span class="skill-pill regular">Hyper-V</span>
+    <span class="skill-pill regular">VMware</span>
+    <span class="skill-pill regular">SCCM</span>
+    <span class="skill-pill regular">NTFS Permissions</span>
+    <span class="skill-pill regular">Backup and Restore</span>
+  </div>
+  <div class="skill-group-label">Domain</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Service Desk</span>
+    <span class="skill-pill regular">Level 2 Support</span>
+    <span class="skill-pill regular">End User Support</span>
+    <span class="skill-pill regular">Networking (LAN/WAN)</span>
+    <span class="skill-pill regular">Cloud Computing (AWS, Azure)</span>
+  </div>
+  <div class="skill-group-label">Methodology</div>
+  <div class="skill-pills">
+    <span class="skill-pill regular">Troubleshooting</span>
+    <span class="skill-pill regular">Ticketing and SLA Management</span>
+    <span class="skill-pill regular">Knowledge Base Documentation</span>
+  </div>
+  <div class="skill-group-label" style="margin-top:24px;">Languages</div>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-title">English</div>
+      <div class="lang-prof">Full Professional</div>
+      <div class="note-line" style="margin:0;">The working language of every Sydney IT team and recruiter conversation you will have.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Hindi</div>
+      <div class="lang-prof">Full Professional</div>
+      <div class="note-line" style="margin:0;">Useful across Australia's large Indian community and many MSP support teams.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Gujarati</div>
+      <div class="lang-prof">Native</div>
+      <div class="note-line" style="margin:0;">Adds reach with Gujarati owned businesses and clients in the Sydney area.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08 -->
+<div class="section">
+  <div class="section-num">Section 08</div>
+  <div class="section-title">Featured and Content</div>
+  <div class="rule"></div>
+  <div class="skill-group-label">Pin three things to Featured</div>
+  <div class="card"><div class="card-title">1. Your first post</div><div class="note-line" style="margin:0;">Once Post 1 is live, pin it here so visitors see you are active.</div></div>
+  <div class="card"><div class="card-title">2. Master of Information Technology, Kaplan</div><div class="note-line" style="margin:0;">Your strongest Australian credential, pinned where recruiters land first.</div></div>
+  <div class="card"><div class="card-title">3. Your home lab build</div><div class="note-line" style="margin:0;">A short write up or screenshots of your Windows Server 2016 to 2025 lab with Hyper-V and VMware. This is the proof most applicants do not have.</div></div>
+
+  <div class="skill-group-label" style="margin-top:24px;">Three posts over ten days</div>
+  <div class="post-carousel">
+    <div class="post-slides">
+      <div class="post-slide active">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">JG</div>
+            <div><div class="post-name">Jenil Gadhiya</div><div class="post-tagline">Desktop Support Engineer | Sydney</div></div>
+            <div class="post-day-pill">Day 1</div>
+          </div>
+          <div class="post-body">Most support tickets lie to you.
+
+Not on purpose. The user writes "email is slow" because that is what they see.
+
+The real problem might be a sync issue, a DNS lookup timing out, or a mailbox rule nobody remembers setting.
+
+The fix usually takes two minutes. Finding the real problem takes twenty.
+
+I learned this clearing connectivity tickets. Half the time "I can't reach the shared folder" had nothing to do with the folder.
+
+The people who get good at support are not faster typists. They are better at not trusting the first description.
+
+What is the most misleading ticket you have ever picked up?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">JG</div>
+            <div><div class="post-name">Jenil Gadhiya</div><div class="post-tagline">Desktop Support Engineer | Sydney</div></div>
+            <div class="post-day-pill">Day 5</div>
+          </div>
+          <div class="post-body">I broke my own server on purpose for three months straight.
+
+I was tired of knowing what a button did but not what happened behind it. So I built a lab at home. Windows Server, Hyper-V, VMware. Then I started breaking things to see how they failed.
+
+The first time I corrupted Active Directory, I had no idea how to bring it back. It cost me a full weekend.
+
+Nobody paid me to do this. No certificate came out of it.
+
+But the next time something failed at work and pointed back to the server, I was not scared of it. I had already seen it broken.
+
+That is the part courses do not give you. You stop fearing a system only after you have watched it fall over and put it back together yourself.
+
+What is something you only understood after you broke it?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">JG</div>
+            <div><div class="post-name">Jenil Gadhiya</div><div class="post-tagline">Desktop Support Engineer | Sydney</div></div>
+            <div class="post-day-pill">Day 10</div>
+          </div>
+          <div class="post-body">The average IT role in Sydney now gets around 185 applicants.
+
+Most of them have the same certificates. The same three line summary. The same list of tools.
+
+Recruiters are not reading 185 resumes line by line. They are scanning for one reason to keep going.
+
+A certificate is not that reason anymore. Everyone has one.
+
+What stands out is proof you have done the thing. A lab you built. A problem you can explain in plain words. A system you broke and fixed.
+
+I spent the last year making sure I had that proof instead of another badge.
+
+If you are hiring or you know a team that needs someone who has done the work, I am in Sydney and ready.
+
+If you were screening 185 applicants, what would make you stop scrolling?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-nav">
+      <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+      <div class="post-dots">
+        <div class="post-dot active" id="dot-0"></div>
+        <div class="post-dot" id="dot-1"></div>
+        <div class="post-dot" id="dot-2"></div>
+      </div>
+      <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+  </div>
+  <div class="note-line">After this, move to maintenance mode. Post twice a week. Engage with industry posts daily.</div>
+</div>
+
+<!-- SECTION 09 -->
+<div class="section">
+  <div class="section-num">Section 09</div>
+  <div class="section-title">Who to Find and What to Say</div>
+  <div class="rule"></div>
+  <div class="copy-label">Connection note, under 300 characters</div>
+  <div class="copy-block">Hi [First name], I am a Level 2 desktop support engineer in Sydney with a Master of IT from Kaplan. I saw your team handles IT support and would like to connect and keep an eye out for roles where I can be useful.</div>
+  <div class="copy-label">LinkedIn search string</div>
+  <div class="copy-block">("Desktop Support" OR "Service Desk" OR "IT Support") AND ("IT Manager" OR "Service Desk Manager" OR "Talent Acquisition") AND Sydney</div>
+  <div class="two-col" style="margin-top:16px;">
+    <div class="company-card"><div class="company-name">Brennan IT</div><div class="company-type">Managed Services Provider</div><div class="company-roles"><span class="company-role-tag">Service Desk Engineer</span><span class="company-role-tag">Desktop Support</span></div><div class="company-find">Find: Service Desk Manager, IT Talent Acquisition</div></div>
+    <div class="company-card"><div class="company-name">Data#3</div><div class="company-type">IT Services and Solutions</div><div class="company-roles"><span class="company-role-tag">Desktop Support Engineer</span><span class="company-role-tag">IT Support Officer</span></div><div class="company-find">Find: Service Desk Team Lead, Recruitment Partner</div></div>
+    <div class="company-card"><div class="company-name">Interactive</div><div class="company-type">Managed IT Services</div><div class="company-roles"><span class="company-role-tag">Desktop Support Technician</span><span class="company-role-tag">Level 2 Support</span></div><div class="company-find">Find: Service Desk Manager</div></div>
+    <div class="company-card"><div class="company-name">DXC Technology</div><div class="company-type">Global IT Services</div><div class="company-roles"><span class="company-role-tag">Service Desk Analyst</span><span class="company-role-tag">Desktop Support</span></div><div class="company-find">Find: Resourcing, Talent Acquisition</div></div>
+    <div class="company-card"><div class="company-name">Talent International</div><div class="company-type">IT Recruitment Agency</div><div class="company-roles"><span class="company-role-tag">Support contracts</span><span class="company-role-tag">Service Desk</span></div><div class="company-find">Find: IT Recruitment Consultant, Infrastructure</div></div>
+    <div class="company-card"><div class="company-name">Peoplebank</div><div class="company-type">IT Recruitment Agency</div><div class="company-roles"><span class="company-role-tag">Desktop Support</span><span class="company-role-tag">Service Desk</span></div><div class="company-find">Find: Recruitment Consultant, Infrastructure</div></div>
+    <div class="company-card"><div class="company-name">NSW Government</div><div class="company-type">Public Sector ICT</div><div class="company-roles"><span class="company-role-tag">ICT Support Officer</span><span class="company-role-tag">Service Desk</span></div><div class="company-find">Find: ICT Hiring Manager</div></div>
+    <div class="company-card"><div class="company-name">CSO Group</div><div class="company-type">Cyber and IT Services</div><div class="company-roles"><span class="company-role-tag">IT Support</span><span class="company-role-tag">Service Desk</span></div><div class="company-find">Find: IT Manager</div></div>
+  </div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section">
+  <div class="section-num">Section 10</div>
+  <div class="section-title">In Order. Don't Jump Ahead.</div>
+  <div class="rule"></div>
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1, Foundations</div>
+    <div class="checklist-item"><div class="check-box"></div>Update the profile photo: plain background, business casual, face fills the frame</div>
+    <div class="checklist-item"><div class="check-box"></div>Add the new banner with your name and Sydney support positioning</div>
+    <div class="checklist-item"><div class="check-box"></div>Set Open to Work, recruiters only, six titles, Sydney</div>
+    <div class="checklist-item"><div class="check-box"></div>Confirm your custom URL</div>
+  </div>
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 to 2, Copy</div>
+    <div class="checklist-item"><div class="check-box"></div>Paste the new headline</div>
+    <div class="checklist-item"><div class="check-box"></div>Paste the About section</div>
+    <div class="checklist-item"><div class="check-box"></div>Rewrite both experience entries with the bullets provided</div>
+    <div class="checklist-item"><div class="check-box"></div>Add the Master of IT and both diplomas to Education</div>
+    <div class="checklist-item"><div class="check-box"></div>Fix the LV Infotech dates and reconcile your certifications list</div>
+  </div>
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1, Content</div>
+    <div class="checklist-item"><div class="check-box"></div>Add the three Featured pins</div>
+    <div class="checklist-item"><div class="check-box"></div>Draft Post 1</div>
+  </div>
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 3, Outreach</div>
+    <div class="checklist-item"><div class="check-box"></div>Run the search string and save 20 target people</div>
+    <div class="checklist-item"><div class="check-box"></div>Send 5 connection notes using the template</div>
+    <div class="checklist-item"><div class="check-box"></div>Follow Brennan IT, Data#3, Interactive, and two recruiters</div>
+  </div>
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 5 and Day 10</div>
+    <div class="checklist-item"><div class="check-box"></div>Publish Post 2 on Day 5</div>
+    <div class="checklist-item"><div class="check-box"></div>Publish Post 3 on Day 10</div>
+    <div class="checklist-item"><div class="check-box"></div>Engage with three industry posts a day</div>
+  </div>
+  <div class="callout blue">A finished profile will not get you hired on its own. Sydney IT hiring is slow right now, with large applicant pools and decisions taking eight to ten weeks. What this does is stop you getting filtered out before a human reads anything. With your lab depth visible and a profile that proves you can do the work, the recruiter calls you already get turn into a real reason to bring you in.</div>
+  <div class="skill-group-label" style="margin-top:24px;">Ask for two recommendations</div>
+  <div class="two-col">
+    <div class="card card-accent">
+      <div class="card-label">Priority 1</div>
+      <div class="card-title">Your manager at LV Infotech</div>
+      <div class="copy-block">Hi [Name], I am tidying up my LinkedIn for the next step in my career. Would you be open to writing a short recommendation about my support work, the Active Directory and ServiceNow side especially? Happy to do the same for you.</div>
+    </div>
+    <div class="card card-accent">
+      <div class="card-label">Priority 2</div>
+      <div class="card-title">A lecturer from your Master of IT</div>
+      <div class="copy-block">Hi [Name], I really valued your unit during the Master of IT at Kaplan. I am applying for support engineer roles in Sydney and a few words from you on my technical work would mean a lot. No rush at all.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
